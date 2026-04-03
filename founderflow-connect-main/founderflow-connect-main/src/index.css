@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 250 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 250 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 25% 10%;
+
+    --primary: 263 70% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 192 91% 36%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 250 20% 96%;
+    --muted-foreground: 250 10% 45%;
+
+    --accent: 263 70% 95%;
+    --accent-foreground: 263 70% 40%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 250 15% 90%;
+    --input: 250 15% 90%;
+    --ring: 263 70% 58%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 263 70% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 263 70% 95%;
+    --sidebar-accent-foreground: 263 70% 40%;
+    --sidebar-border: 250 15% 90%;
+    --sidebar-ring: 263 70% 58%;
+
+    /* Custom tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(263, 70%, 58%), hsl(192, 91%, 36%));
+    --gradient-hero: linear-gradient(135deg, hsl(263, 70%, 25%), hsl(263, 70%, 45%), hsl(192, 91%, 36%));
+    --gradient-card: linear-gradient(180deg, hsl(263, 70%, 97%), hsl(0, 0%, 100%));
+    --shadow-primary: 0 8px 30px -8px hsl(263 70% 58% / 0.35);
+    --shadow-card: 0 4px 20px -4px hsl(250 25% 10% / 0.08);
+    --shadow-card-hover: 0 8px 30px -6px hsl(250 25% 10% / 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
